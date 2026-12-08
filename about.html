@@ -60,85 +60,86 @@
     <section class="page-header">
       <h1>About <span class="text-gradient">Me</span></h1>
       <p>
-        I am a first-year Electrical and Electronics Engineering student at ADA University.
-        Select any stop along the sunset highway below to explore my background in sports,
-        chess, studies, and cooking.
+        Press <strong>Start Drive</strong> on the right, dodge the road barriers with
+        <strong>&larr; / &rarr;</strong>, and jump all four <strong>Boost Ramps</strong>
+        to reach the finish line and unlock my full story.
       </p>
     </section>
 
-    <!-- Interactive Sunset Road Trip Widget (+10% Bonus) -->
+    <!-- Split Interactive Layout: Game on Left, Story Panel on Right (+10% Bonus) -->
     <section class="card roadtrip-card" aria-labelledby="route-heading">
       <div class="roadtrip-top">
-        <h2 id="route-heading">Sunset Horizon Route</h2>
-        <span class="roadtrip-hint">Click a checkpoint or use Next / Previous to drive</span>
-      </div>
-
-      <!-- Visual Highway & Animated Car -->
-      <div class="highway-scene" aria-hidden="true">
-        <div class="sunset-sun"></div>
-        <div class="highway-road"></div>
-        <div class="cruiser-car" id="cruiser-car">
-          <svg width="64" height="28" viewBox="0 0 64 28" fill="none">
-            <path d="M8 18L14 9H38L48 14L58 16V21H6V18H8Z" fill="#ffaa3b" stroke="#0c1133" stroke-width="2"/>
-            <path d="M16 10H36L43 14H15L16 10Z" fill="#e62e8a"/>
-            <circle cx="17" cy="21" r="5" fill="#0c1133" stroke="#f8f7fc" stroke-width="2"/>
-            <circle cx="47" cy="21" r="5" fill="#0c1133" stroke="#f8f7fc" stroke-width="2"/>
-          </svg>
+        <div>
+          <h2 id="route-heading">Sunset Boost Highway</h2>
+          <p class="roadtrip-hint" id="drive-status">
+            Parked at the starting line — Press "Start Drive" on the right to begin.
+          </p>
         </div>
-      </div>
 
-      <!-- 4 Interactive Stops -->
-      <div class="checkpoints-bar" role="group" aria-label="Journey Checkpoints">
-        <button type="button" class="checkpoint-btn active" data-index="0" aria-pressed="true">
-          <span class="checkpoint-step">Stop 01</span>
-          <span class="checkpoint-name">Swimming</span>
-        </button>
-
-        <button type="button" class="checkpoint-btn" data-index="1" aria-pressed="false">
-          <span class="checkpoint-step">Stop 02</span>
-          <span class="checkpoint-name">Chess</span>
-        </button>
-
-        <button type="button" class="checkpoint-btn" data-index="2" aria-pressed="false">
-          <span class="checkpoint-step">Stop 03</span>
-          <span class="checkpoint-name">ADA University</span>
-        </button>
-
-        <button type="button" class="checkpoint-btn" data-index="3" aria-pressed="false">
-          <span class="checkpoint-step">Stop 04</span>
-          <span class="checkpoint-name">Cooking</span>
+        <button
+          type="button"
+          class="trip-nav-btn"
+          id="sound-toggle-btn"
+          aria-pressed="true"
+        >
+          Sound: ON
         </button>
       </div>
 
-      <!-- Dynamic Info Panel -->
-      <div class="trip-dashboard" aria-live="polite">
-        <span class="dashboard-meta" id="stop-badge">Stop 01 &middot; Athletics</span>
-        <h3 id="stop-title">Competitive Swimming &amp; Olympiads</h3>
-        <p id="stop-description">
-          Before starting university, I competed as a professional swimmer and won
-          swimming olympiads. Daily pool sessions taught me how to stay disciplined,
-          manage pressure during races, and keep working toward long-term goals.
-        </p>
+      <div class="roadtrip-split">
+        <!-- Left Column: Unobstructed Driving Canvas -->
+        <div class="game-viewport">
+          <canvas
+            id="roadtrip-canvas"
+            aria-label="Interactive sunset road trip driving game with sound effects, obstacles, and boost jumps"
+          ></canvas>
+        </div>
 
-        <div class="dashboard-footer">
-          <span class="dashboard-tag" id="stop-takeaway">
-            Key takeaway: Consistency and calm focus under pressure
-          </span>
-          <div class="trip-controls">
-            <button type="button" class="trip-nav-btn" id="prev-stop">&larr; Previous</button>
-            <button type="button" class="trip-nav-btn" id="next-stop">Next &rarr;</button>
+        <!-- Right Column: Persistent Story & Control Panel -->
+        <aside class="story-panel" aria-live="polite">
+          <div class="story-panel-header">
+            <span class="popup-alert" id="ramp-status-badge">Ready to Drive</span>
+            <div class="stop-tabs" role="group" aria-label="Unlocked Story Chapters">
+              <button type="button" class="stop-tab locked" data-stop="0" title="Locked — Reach Boost Ramp 1">1</button>
+              <button type="button" class="stop-tab locked" data-stop="1" title="Locked — Reach Boost Ramp 2">2</button>
+              <button type="button" class="stop-tab locked" data-stop="2" title="Locked — Reach Boost Ramp 3">3</button>
+              <button type="button" class="stop-tab locked" data-stop="3" title="Locked — Reach Boost Ramp 4">4</button>
+            </div>
           </div>
-        </div>
+
+          <div class="story-panel-body">
+            <span class="dashboard-meta" id="popup-badge">Mission Brief &middot; 4 Boost Ramps</span>
+            <h3 id="popup-title">Reach the First Boost Ramp</h3>
+            <p id="popup-description">
+              My background chapters unlock as you launch off each Boost Ramp. Each ramp
+              also saves a checkpoint, so if you hit a barrier later on, you can restart
+              right from your last checkpoint.
+            </p>
+          </div>
+
+          <div class="story-panel-footer">
+            <span class="dashboard-tag" id="popup-tag">Controls: &larr; / &rarr; or A / D keys</span>
+            <div class="panel-actions-stack" id="panel-actions-stack">
+              <button type="button" class="btn-sunset btn-sm" id="resume-drive-btn">
+                Start Drive &rarr;
+              </button>
+              <a href="projects.html" class="btn-outline btn-sm hidden" id="finale-projects-link">
+                Explore My Projects &rarr;
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Clean Structured Overview -->
+    <!-- Clean Structured Summary -->
     <section class="about-summary-grid" aria-label="Background Summary">
       <article class="card">
         <h2>Education</h2>
-        <ul class="clean-list">
-          <li><strong>ADA University</strong> — B.S. in Electrical and Electronics Engineering (First Year)</li>
-        </ul>
+          <ul>
+            <li>Heydar Aliyev Modern Educational Complex (MTK) — Secondary Education</li>
+            <li>ADA University — B.S. in Electrical and Electronics Engineering (First Year)</li>
+          </ul>
       </article>
 
       <article class="card">
@@ -146,7 +147,7 @@
         <ul class="clean-list">
           <li>Former professional swimmer and winner of swimming olympiads</li>
           <li>3rd category rank in competitive chess</li>
-          <li>Cooking and experimenting with recipes outside of classes</li>
+          <li>Cooking and experimenting with dishes outside of classes</li>
         </ul>
       </article>
     </section>
