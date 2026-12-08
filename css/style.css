@@ -428,3 +428,273 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   About Page & Interactive Sunset Road Trip (Bonus Feature)
+   ========================================================= */
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  max-width: 62ch;
+  font-size: 1.05rem;
+}
+
+/* Interactive Road Trip Stage */
+.roadtrip-card {
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.roadtrip-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.roadtrip-hint {
+  font-size: 0.9rem;
+  color: var(--sunset-gold);
+}
+
+/* Visual Sunset Horizon & Highway Track */
+.highway-scene {
+  position: relative;
+  height: 150px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    #1b1452 0%,
+    #5b2691 38%,
+    #e62e8a 68%,
+    #ffaa3b 86%,
+    #1a1738 86%,
+    #110f29 100%
+  );
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+/* Glowing Sunset Sun */
+.sunset-sun {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd166 0%, #ff6363 100%);
+  box-shadow: 0 0 35px rgba(255, 170, 59, 0.75);
+}
+
+/* Asphalt Road & Dashed Center Line */
+.highway-road {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  background: #171530;
+  border-top: 2px solid var(--sunset-pink);
+}
+
+.highway-road::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sunset-gold) 0 18px,
+    transparent 18px 34px
+  );
+  opacity: 0.85;
+}
+
+/* Moving Cruiser Car */
+.cruiser-car {
+  position: absolute;
+  bottom: 12px;
+  left: 10%;
+  transform: translateX(-50%);
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+  z-index: 2;
+}
+
+/* Checkpoint Selector Buttons */
+.checkpoints-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.checkpoint-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.checkpoint-btn:hover {
+  border-color: var(--sunset-pink);
+  color: var(--text-primary);
+}
+
+.checkpoint-btn.active {
+  background: rgba(230, 46, 138, 0.18);
+  border-color: var(--sunset-gold);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.checkpoint-step {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sunset-gold);
+}
+
+.checkpoint-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Dashboard Readout Panel */
+.trip-dashboard {
+  background: rgba(12, 17, 51, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.dashboard-meta {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sunset-coral);
+  margin-bottom: 0.35rem;
+}
+
+.trip-dashboard h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.trip-dashboard p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  max-width: 65ch;
+}
+
+.dashboard-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-tag {
+  font-size: 0.88rem;
+  color: var(--sunset-gold);
+  font-weight: 500;
+}
+
+.trip-controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.trip-nav-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.trip-nav-btn:hover {
+  border-color: var(--sunset-gold);
+  background: rgba(230, 46, 138, 0.18);
+}
+
+/* Summary Grid Below the Interactive Route */
+.about-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.about-summary-grid h2 {
+  font-size: 1.15rem;
+  color: var(--sunset-gold);
+  margin-bottom: 0.65rem;
+}
+
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: var(--text-secondary);
+}
+
+.clean-list li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sunset-pink);
+}
+
+@media (max-width: 760px) {
+  .checkpoints-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
