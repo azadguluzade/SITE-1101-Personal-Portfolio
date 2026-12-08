@@ -1,0 +1,297 @@
+/* =========================================================
+   SITE 1101 Personal Portfolio - Sunset Horizon Theme
+   Inspired by twilight indigo, neon magenta & sunset amber
+   ========================================================= */
+
+:root {
+  /* Palette extracted from your sunset road-trip artwork */
+  --bg-deep: #0c1133;
+  --bg-surface: #161b47;
+  --bg-card: rgba(26, 31, 77, 0.85);
+  --border-subtle: rgba(255, 110, 166, 0.25);
+
+  --sunset-violet: #5b2691;
+  --sunset-pink: #e62e8a;
+  --sunset-coral: #ff6363;
+  --sunset-gold: #ffaa3b;
+
+  --gradient-sunset: linear-gradient(135deg, #5b2691 0%, #e62e8a 52%, #ffaa3b 100%);
+  --gradient-horizon: linear-gradient(90deg, #5b2691, #e62e8a, #ff6363, #ffaa3b);
+
+  /* High-contrast accessible text colors */
+  --text-primary: #f8f7fc;
+  --text-secondary: #cbc6e6;
+  --text-dark: #0c1133;
+
+  /* Layout & Spacing */
+  --max-width: 1080px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --transition: 0.25s ease;
+}
+
+/* Reset & Base Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 80% 10%, rgba(230, 46, 138, 0.18), transparent 40%),
+    radial-gradient(circle at 15% 85%, rgba(255, 170, 59, 0.14), transparent 45%);
+}
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Keyboard Accessibility Focus Ring */
+:focus-visible {
+  outline: 3px solid var(--sunset-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Container Utility */
+.container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   Navigation Bar
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12, 17, 51, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Thin sunset horizon bar across the very top */
+.horizon-strip {
+  height: 4px;
+  width: 100%;
+  background: var(--gradient-horizon);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.brand-logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gradient-sunset);
+  box-shadow: 0 0 10px rgba(230, 46, 138, 0.7);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-links a {
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.2rem;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-primary);
+}
+
+/* Sunset underline for active or hovered links */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-horizon);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.github-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary) !important;
+  font-size: 0.9rem;
+}
+
+.github-nav-link::after {
+  display: none;
+}
+
+.github-nav-link:hover {
+  border-color: var(--sunset-gold);
+  background: rgba(230, 46, 138, 0.16);
+}
+
+/* Mobile Hamburger Button */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+/* =========================================================
+   Main Content & Reusable Cards
+   ========================================================= */
+main {
+  flex: 1;
+  padding: 3.5rem 0;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 14px 35px rgba(5, 8, 28, 0.45);
+}
+
+.btn-sunset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--gradient-sunset);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-sunset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(230, 46, 138, 0.45);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(10, 14, 42, 0.95);
+  padding: 1.75rem 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--sunset-gold);
+  font-weight: 500;
+  transition: opacity var(--transition);
+}
+
+.footer-repo-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Responsive Design (Mobile Screens)
+   ========================================================= */
+@media (max-width: 720px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 1rem;
+    gap: 0.9rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+}
