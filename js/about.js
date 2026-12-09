@@ -1,4 +1,4 @@
-// Rear-view Sunset Boost Highway (Realistic Turbo Engine Audio, MTK & ADA Education, Blue-Flame Sunset Finale)
+// Rear-view Sunset Boost Highway (Realistic Crash & Breakdown Audio, Turbo Engine, MTK & ADA Education)
 
 document.addEventListener("DOMContentLoaded", () => {
   const chapters = [
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
       badge: "Boost Ramp 3 of 4 · Education",
       title: "MTK School & ADA University",
       description:
-        "I graduated from The Modern Educational Complex Named in Honour of Heydar Aliyev and am currently in my first year studying Electrical and Electronics Engineering at ADA University. Building on my school background, I am developing my engineering foundation and working on practical university projects like this personal portfolio website.",
+        "I graduated from the Heydar Aliyev Modern Educational Complex (MTK) and am currently in my first year studying Electrical and Electronics Engineering at ADA University. Building on my school background, I am developing my engineering foundation and working on practical university projects like this personal portfolio website.",
       tag: "Checkpoint 3 Saved · Press Enter or button below"
     },
     {
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   // =========================================================
-  // Built-in Web Audio Synthesizer (Realistic Mechanical Turbo Engine)
+  // Built-in Web Audio Synthesizer (Realistic Engine & Multi-Layer Crash Physics)
   // =========================================================
   class SoundEngine {
     constructor() {
@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
       this.exhaustCurve = this.createAsymmetricExhaustCurve(16);
       this.brownNoiseBuffer = null;
       this.whiteNoiseBuffer = null;
+      this.debrisNoiseBuffer = null;
     }
 
     init() {
@@ -56,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
           this.masterGain.connect(this.ctx.destination);
           this.brownNoiseBuffer = this.buildNoiseBuffer(2.5, "brown");
           this.whiteNoiseBuffer = this.buildNoiseBuffer(2.5, "white");
+          this.debrisNoiseBuffer = this.buildNoiseBuffer(1.0, "debris");
         }
       }
       if (this.ctx && this.ctx.state === "suspended") {
@@ -81,7 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Asymmetric soft-clipping curve (creates natural even+odd exhaust harmonics instead of synth buzz)
     createAsymmetricExhaustCurve(drive = 16) {
       const samples = 44100;
       const curve = new Float32Array(samples);
@@ -104,6 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (mode === "brown") {
           lastOut = (lastOut + 0.04 * white) / 1.04;
           out[i] = lastOut * 3.2;
+        } else if (mode === "debris") {
+          // Sparse sharp impulses that sound like plastic/glass fragments scattering on asphalt
+          out[i] = Math.random() < 0.028 ? white * (0.4 + Math.random() * 0.6) : 0;
         } else {
           out[i] = white;
         }
@@ -111,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return buffer;
     }
 
-    // Realistic ignition start: brief starter crank + crisp throttle rev + settle (zero arcade beeps)
     playStart(initialFreq = 68) {
       if (this.muted) return;
       this.init();
@@ -119,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const now = this.ctx.currentTime;
 
-      // 1. Starter motor crank (0.00s -> 0.16s)
+      // Starter motor crank (0.00s -> 0.16s)
       const starterOsc = this.ctx.createOscillator();
       const starterFilter = this.ctx.createBiquadFilter();
       const starterGain = this.ctx.createGain();
@@ -141,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
       starterOsc.start(now);
       starterOsc.stop(now + 0.18);
 
-      // 2. Ignition bark & free-rev blip (0.14s -> 0.68s)
+      // Ignition bark & throttle blip (0.14s -> 0.68s)
       const barkA = this.ctx.createOscillator();
       const barkB = this.ctx.createOscillator();
       const shaper = this.ctx.createWaveShaper();
@@ -184,7 +187,6 @@ document.addEventListener("DOMContentLoaded", () => {
       this.startEngineHum(initialFreq);
     }
 
-    // Continuous multi-cylinder combustion + intake/exhaust turbulence noise
     startEngineHum(initialFreq = 68) {
       if (this.muted) return;
       this.init();
@@ -192,7 +194,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const now = this.ctx.currentTime;
 
-      // Twin detuned combustion pulse oscillators (eliminates static plastic synth tone)
       const oscBankA = this.ctx.createOscillator();
       const oscBankB = this.ctx.createOscillator();
       const oscOvertone = this.ctx.createOscillator();
@@ -201,7 +202,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const bankBGain = this.ctx.createGain();
       const overtoneGain = this.ctx.createGain();
 
-      // Exhaust & air-intake broadband turbulence noise modulated by firing pulse
       const noiseSource = this.ctx.createBufferSource();
       noiseSource.buffer = this.brownNoiseBuffer;
       noiseSource.loop = true;
@@ -214,7 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const noiseGain = this.ctx.createGain();
       noiseGain.gain.setValueAtTime(0.28, now);
 
-      // Cylinder pulse modulator for realistic exhaust chug/rasp
       const pulseMod = this.ctx.createOscillator();
       const pulseModDepth = this.ctx.createGain();
       pulseMod.type = "sine";
@@ -224,7 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const shaper = this.ctx.createWaveShaper();
       shaper.curve = this.exhaustCurve;
 
-      // Warm exhaust chest resonance + mid-range header snarl
       const chestEq = this.ctx.createBiquadFilter();
       chestEq.type = "peaking";
       chestEq.frequency.setValueAtTime(165, now);
@@ -237,7 +235,6 @@ document.addEventListener("DOMContentLoaded", () => {
       headerEq.gain.setValueAtTime(5.5, now);
       headerEq.Q.value = 1.15;
 
-      // Smooth lowpass removes digital high-frequency buzz
       const lowpass = this.ctx.createBiquadFilter();
       lowpass.type = "lowpass";
       lowpass.frequency.setValueAtTime(760, now);
@@ -316,7 +313,6 @@ document.addEventListener("DOMContentLoaded", () => {
       n.masterEngineGain.gain.setTargetAtTime(vol, now, glide);
     }
 
-    // Crisp exhaust backfire pop on upshifts
     playGearShiftPop() {
       if (this.muted) return;
       this.init();
@@ -352,8 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const now = this.ctx.currentTime;
         n.masterEngineGain.gain.cancelScheduledValues(now);
-        n.masterEngineGain.gain.setTargetAtTime(0.0001, now, 0.06);
-        const stopAt = now + 0.18;
+        n.masterEngineGain.gain.setTargetAtTime(0.0001, now, 0.04);
+        const stopAt = now + 0.14;
         n.oscBankA.stop(stopAt);
         n.oscBankB.stop(stopAt);
         n.oscOvertone.stop(stopAt);
@@ -364,7 +360,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Authentic twin-turbo spool + wastegate blow-off flutter on ramp launch (zero arcade tones)
     playBoost() {
       if (this.muted) return;
       this.init();
@@ -387,7 +382,6 @@ document.addEventListener("DOMContentLoaded", () => {
       airGain.gain.linearRampToValueAtTime(0.2, now + 0.18);
       airGain.gain.exponentialRampToValueAtTime(0.001, now + 0.64);
 
-      // Wastegate flutter modulation near peak boost
       const flutter = this.ctx.createOscillator();
       const flutterGain = this.ctx.createGain();
       flutter.type = "sine";
@@ -409,7 +403,6 @@ document.addEventListener("DOMContentLoaded", () => {
       flutter.stop(now + 0.64);
     }
 
-    // Blue-flame antilag exhaust bang + sustained afterburner roar at the finish line
     playNitroIgnition() {
       if (this.muted) return;
       this.init();
@@ -417,7 +410,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const now = this.ctx.currentTime;
 
-      // Sharp exhaust bang
       const bangOsc = this.ctx.createOscillator();
       const bangGain = this.ctx.createGain();
       bangOsc.type = "sawtooth";
@@ -430,7 +422,6 @@ document.addEventListener("DOMContentLoaded", () => {
       bangOsc.start(now);
       bangOsc.stop(now + 0.18);
 
-      // Sustained blue-flame jet exhaust rush
       const jetNoise = this.ctx.createBufferSource();
       jetNoise.buffer = this.whiteNoiseBuffer;
 
@@ -453,6 +444,8 @@ document.addEventListener("DOMContentLoaded", () => {
       jetNoise.stop(now + 1.68);
     }
 
+    // Multi-layered physical crash & breakdown sequence:
+    // 1) Tire screech -> 2) Heavy chassis thud -> 3) Sheet-metal crunch & debris scatter -> 4) Engine stall cough + radiator steam hiss
     playCrash() {
       this.stopEngineHum();
       if (this.muted) return;
@@ -461,40 +454,168 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const now = this.ctx.currentTime;
 
-      const thudOsc = this.ctx.createOscillator();
-      const thudGain = this.ctx.createGain();
-      thudOsc.type = "sine";
-      thudOsc.frequency.setValueAtTime(135, now);
-      thudOsc.frequency.exponentialRampToValueAtTime(32, now + 0.38);
+      // 1. Brief tire lock-up screech at barrier impact (0.00s -> 0.14s)
+      const screechNoise = this.ctx.createBufferSource();
+      screechNoise.buffer = this.whiteNoiseBuffer;
 
-      thudGain.gain.setValueAtTime(0.3, now);
-      thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      const screechFilter = this.ctx.createBiquadFilter();
+      screechFilter.type = "bandpass";
+      screechFilter.frequency.setValueAtTime(2350, now);
+      screechFilter.frequency.exponentialRampToValueAtTime(1320, now + 0.14);
+      screechFilter.Q.value = 9.0;
 
-      thudOsc.connect(thudGain);
-      thudGain.connect(this.masterGain);
-      thudOsc.start(now);
-      thudOsc.stop(now + 0.42);
+      const screechGain = this.ctx.createGain();
+      screechGain.gain.setValueAtTime(0.001, now);
+      screechGain.gain.linearRampToValueAtTime(0.13, now + 0.018);
+      screechGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
 
-      const noise = this.ctx.createBufferSource();
-      noise.buffer = this.whiteNoiseBuffer;
+      screechNoise.connect(screechFilter);
+      screechFilter.connect(screechGain);
+      screechGain.connect(this.masterGain);
+      screechNoise.start(now);
+      screechNoise.stop(now + 0.16);
 
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1400, now);
-      filter.frequency.exponentialRampToValueAtTime(220, now + 0.35);
+      // 2. Heavy bumper & chassis impact punch (0.015s -> 0.40s)
+      const impactOsc = this.ctx.createOscillator();
+      const impactSub = this.ctx.createOscillator();
+      const impactShaper = this.ctx.createWaveShaper();
+      const impactGain = this.ctx.createGain();
 
-      const noiseGain = this.ctx.createGain();
-      noiseGain.gain.setValueAtTime(0.24, now);
-      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      impactOsc.type = "triangle";
+      impactSub.type = "sine";
 
-      noise.connect(filter);
-      filter.connect(noiseGain);
-      noiseGain.connect(this.masterGain);
-      noise.start(now);
-      noise.stop(now + 0.38);
+      impactOsc.frequency.setValueAtTime(155, now + 0.015);
+      impactOsc.frequency.exponentialRampToValueAtTime(28, now + 0.36);
+
+      impactSub.frequency.setValueAtTime(88, now + 0.015);
+      impactSub.frequency.exponentialRampToValueAtTime(22, now + 0.38);
+
+      impactShaper.curve = this.exhaustCurve;
+
+      impactGain.gain.setValueAtTime(0.001, now + 0.015);
+      impactGain.gain.linearRampToValueAtTime(0.38, now + 0.028);
+      impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+      impactOsc.connect(impactShaper);
+      impactSub.connect(impactShaper);
+      impactShaper.connect(impactGain);
+      impactGain.connect(this.masterGain);
+
+      impactOsc.start(now + 0.015);
+      impactSub.start(now + 0.015);
+      impactOsc.stop(now + 0.42);
+      impactSub.stop(now + 0.42);
+
+      // 3A. Sheet-metal crumple & metallic clang partials (0.02s -> 0.48s)
+      const metalFreqs = [312, 524, 818, 1340];
+      const metalShaper = this.ctx.createWaveShaper();
+      metalShaper.curve = this.exhaustCurve;
+
+      const metalFilter = this.ctx.createBiquadFilter();
+      metalFilter.type = "bandpass";
+      metalFilter.frequency.setValueAtTime(920, now + 0.02);
+      metalFilter.frequency.exponentialRampToValueAtTime(340, now + 0.46);
+      metalFilter.Q.value = 1.4;
+
+      const metalGain = this.ctx.createGain();
+      metalGain.gain.setValueAtTime(0.001, now + 0.02);
+      metalGain.gain.linearRampToValueAtTime(0.21, now + 0.035);
+      metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+      metalShaper.connect(metalFilter);
+      metalFilter.connect(metalGain);
+      metalGain.connect(this.masterGain);
+
+      metalFreqs.forEach((f, idx) => {
+        const mOsc = this.ctx.createOscillator();
+        mOsc.type = idx % 2 === 0 ? "sawtooth" : "square";
+        mOsc.frequency.setValueAtTime(f, now + 0.02);
+        // Pitch drops as sheet metal bends & absorbs kinetic energy
+        mOsc.frequency.exponentialRampToValueAtTime(f * 0.64, now + 0.44);
+        mOsc.connect(metalShaper);
+        mOsc.start(now + 0.02);
+        mOsc.stop(now + 0.48);
+      });
+
+      // 3B. Plastic/glass debris scatter across asphalt (0.08s -> 0.72s)
+      if (this.debrisNoiseBuffer) {
+        const debris = this.ctx.createBufferSource();
+        debris.buffer = this.debrisNoiseBuffer;
+
+        const debrisHp = this.ctx.createBiquadFilter();
+        debrisHp.type = "highpass";
+        debrisHp.frequency.setValueAtTime(1900, now + 0.08);
+
+        const debrisGain = this.ctx.createGain();
+        debrisGain.gain.setValueAtTime(0.001, now + 0.08);
+        debrisGain.gain.linearRampToValueAtTime(0.24, now + 0.12);
+        debrisGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+
+        debris.connect(debrisHp);
+        debrisHp.connect(debrisGain);
+        debrisGain.connect(this.masterGain);
+        debris.start(now + 0.08);
+        debris.stop(now + 0.74);
+      }
+
+      // 4A. Engine mechanical choke & stall clunk (0.16s -> 0.78s)
+      const stallOsc = this.ctx.createOscillator();
+      const stallChop = this.ctx.createOscillator();
+      const stallChopGain = this.ctx.createGain();
+      const stallFilter = this.ctx.createBiquadFilter();
+      const stallGain = this.ctx.createGain();
+
+      stallOsc.type = "sawtooth";
+      stallOsc.frequency.setValueAtTime(72, now + 0.16);
+      stallOsc.frequency.exponentialRampToValueAtTime(17, now + 0.76);
+
+      stallChop.type = "square";
+      stallChop.frequency.setValueAtTime(16, now + 0.16);
+      stallChop.frequency.linearRampToValueAtTime(6, now + 0.76);
+      stallChopGain.gain.setValueAtTime(0.09, now + 0.16);
+
+      stallFilter.type = "lowpass";
+      stallFilter.frequency.setValueAtTime(420, now + 0.16);
+      stallFilter.frequency.exponentialRampToValueAtTime(120, now + 0.76);
+
+      stallGain.gain.setValueAtTime(0.001, now + 0.16);
+      stallGain.gain.linearRampToValueAtTime(0.18, now + 0.22);
+      stallGain.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
+
+      stallChop.connect(stallChopGain);
+      stallChopGain.connect(stallGain.gain);
+
+      stallOsc.connect(stallFilter);
+      stallFilter.connect(stallGain);
+      stallGain.connect(this.masterGain);
+
+      stallOsc.start(now + 0.16);
+      stallChop.start(now + 0.16);
+      stallOsc.stop(now + 0.8);
+      stallChop.stop(now + 0.8);
+
+      // 4B. Pressurized radiator steam hiss matching hood smoke (0.24s -> 1.65s)
+      const steamNoise = this.ctx.createBufferSource();
+      steamNoise.buffer = this.whiteNoiseBuffer;
+
+      const steamBand = this.ctx.createBiquadFilter();
+      steamBand.type = "bandpass";
+      steamBand.frequency.setValueAtTime(3400, now + 0.24);
+      steamBand.frequency.exponentialRampToValueAtTime(2200, now + 1.62);
+      steamBand.Q.value = 2.0;
+
+      const steamGain = this.ctx.createGain();
+      steamGain.gain.setValueAtTime(0.001, now + 0.24);
+      steamGain.gain.linearRampToValueAtTime(0.11, now + 0.38);
+      steamGain.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
+
+      steamNoise.connect(steamBand);
+      steamBand.connect(steamGain);
+      steamGain.connect(this.masterGain);
+      steamNoise.start(now + 0.24);
+      steamNoise.stop(now + 1.68);
     }
 
-    // Smoothly fades the roaring engine into the sunset horizon (no arcade jingle)
     playFinale() {
       this.stopEngineHum();
     }
@@ -568,7 +689,6 @@ document.addEventListener("DOMContentLoaded", () => {
     { z: 0.94, side: 1,  heightMult: 0.92, lean: 15,  fronds: 5, spread: 1.08 }
   ];
 
-  // Realistic 5-gear sports coupe RPM & exhaust filter curve
   function getContinuousEngineTelemetry(timeSec) {
     const gears = [
       { gear: 1, start: 0.0,  dur: 4.2, minFreq: 68,  maxFreq: 146, filterMin: 680,  filterMax: 1320 },
@@ -598,7 +718,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  // Reliable Sound Mute / Unmute Toggle
   if (soundToggleBtn) {
     soundToggleBtn.addEventListener("click", () => {
       const nextMuted = !sfx.muted;
@@ -924,7 +1043,6 @@ document.addEventListener("DOMContentLoaded", () => {
     handlePrimaryAction();
   });
 
-  // 1. Sky, Sunset Clouds, Sun & Coastal Mountains
   function drawSkyAndScenery(horizonY) {
     const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
     skyGrad.addColorStop(0, "#0b1033");
@@ -991,7 +1109,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.fill();
   }
 
-  // 2. Highway & Roadside Reflectors
   function drawHighway(horizonY) {
     const groundGrad = ctx.createLinearGradient(0, horizonY, 0, height);
     groundGrad.addColorStop(0, "#231345");
@@ -1068,7 +1185,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 3. Varied Palm Trees
   function drawPalmTree(x, y, scale, palm) {
     ctx.save();
     ctx.translate(x, y);
@@ -1120,7 +1236,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return { centerX, y, obsW, obsH, p };
   }
 
-  // 4. Small Avoidable Road Barriers between Boost Ramps
   function drawRoadObstacles(horizonY) {
     obstacles.forEach((obs) => {
       if (!obs.active || obs.z <= 0.02 || obs.z > 1.08) return;
@@ -1148,7 +1263,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Perspective Neon Boost Ramp (or Sunset Finish Arch before the car blasts past it)
   function drawBoostRampOrFinish(horizonY) {
     if (
       drivePhase === "ready" ||
@@ -1322,7 +1436,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. Detailed Classic 2-Door JDM Coupe (Rear View)
   function drawRearViewJdmCoupe(horizonY) {
     if (carGoneIntoSunset) return;
 
@@ -1638,7 +1751,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Main Animation Loop
   let lastTime = performance.now();
 
   function frame(now) {
@@ -1758,7 +1870,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Render Scene
     ctx.clearRect(0, 0, width, height);
     drawSkyAndScenery(horizonY);
     drawHighway(horizonY);
