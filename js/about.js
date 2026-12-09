@@ -1,4 +1,4 @@
-// Rear-view Sunset Boost Highway (Mobile-Optimized Scaling & Touch Controls, Realistic Audio, MTK & ADA Education)
+// Rear-view Sunset Boost Highway (Personal Story Texts, Mobile Scaling, Realistic Audio)
 
 document.addEventListener("DOMContentLoaded", () => {
   const chapters = [
@@ -6,28 +6,28 @@ document.addEventListener("DOMContentLoaded", () => {
       badge: "Boost Ramp 1 of 4 · Swimming",
       title: "Professional Swimming & Olympiads",
       description:
-        "Before starting university, I competed as a professional swimmer and won swimming olympiads. Years of structured training in the pool taught me how to stay disciplined every single day, manage race-day pressure, and push through tough challenges.",
+        "Since my childhood I've been competing professionally in several swimming olympiads, and I have also won some of them. This experience taught me to be disciplined and ready for my future challenges.",
       tag: "Checkpoint 1 Saved · Press Enter or button below"
     },
     {
       badge: "Boost Ramp 2 of 4 · Chess",
       title: "3rd Category Rank in Chess",
       description:
-        "Alongside sports, I competed in chess and achieved an official 3rd category rank. Playing competitive matches trained me to think several moves ahead, analyze positions calmly, and stay patient when solving complex problems.",
+        "Chess is another sport that I engaged in since my early age and got the Third Category. Even though my success isn't as impressive as in swimming, still it improved me a lot.",
       tag: "Checkpoint 2 Saved · Press Enter or button below"
     },
     {
       badge: "Boost Ramp 3 of 4 · Education",
       title: "MTK School & ADA University",
       description:
-        "I graduated from the Heydar Aliyev Modern Educational Complex (MTK) and am currently in my first year studying Electrical and Electronics Engineering at ADA University. Building on my school background, I am developing my engineering foundation and working on practical university projects like this personal portfolio website.",
+        "I graduated from the Modern Educational Complex in honour of Heydar Aliyev and am currently in my first year studying Electrical and Electronics Engineering at ADA University. Here I develop my engineering foundation, so I can be one of the best experts in this field.",
       tag: "Checkpoint 3 Saved · Press Enter or button below"
     },
     {
       badge: "Boost Ramp 4 of 4 · Cooking",
       title: "Cooking Outside of Classes",
       description:
-        "When I step away from studying and screens, I spend time cooking. Preparing meals from scratch is my favorite hands-on hobby—it gives me space to experiment with flavors, timing, and presentation.",
+        "Alongside my studies and sports I spend a lot of time cooking. Preparing meals for my family is the thing that I enjoy the most. Also I usually experiment with different cuisines, trying to find the one that suits me the most.",
       tag: "Final Ramp Cleared · Press Enter to finish"
     }
   ];
@@ -449,7 +449,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const now = this.ctx.currentTime;
 
-      // 1. Tire lock-up screech at barrier impact (0.00s -> 0.14s)
       const screechNoise = this.ctx.createBufferSource();
       screechNoise.buffer = this.whiteNoiseBuffer;
 
@@ -470,7 +469,6 @@ document.addEventListener("DOMContentLoaded", () => {
       screechNoise.start(now);
       screechNoise.stop(now + 0.16);
 
-      // 2. Heavy bumper & chassis impact punch (0.015s -> 0.40s)
       const impactOsc = this.ctx.createOscillator();
       const impactSub = this.ctx.createOscillator();
       const impactShaper = this.ctx.createWaveShaper();
@@ -501,7 +499,6 @@ document.addEventListener("DOMContentLoaded", () => {
       impactOsc.stop(now + 0.42);
       impactSub.stop(now + 0.42);
 
-      // 3A. Sheet-metal crumple & metallic clang partials (0.02s -> 0.48s)
       const metalFreqs = [312, 524, 818, 1340];
       const metalShaper = this.ctx.createWaveShaper();
       metalShaper.curve = this.exhaustCurve;
@@ -531,7 +528,6 @@ document.addEventListener("DOMContentLoaded", () => {
         mOsc.stop(now + 0.48);
       });
 
-      // 3B. Plastic/glass debris scatter across asphalt (0.08s -> 0.72s)
       if (this.debrisNoiseBuffer) {
         const debris = this.ctx.createBufferSource();
         debris.buffer = this.debrisNoiseBuffer;
@@ -552,7 +548,6 @@ document.addEventListener("DOMContentLoaded", () => {
         debris.stop(now + 0.74);
       }
 
-      // 4A. Engine mechanical choke & stall clunk (0.16s -> 0.78s)
       const stallOsc = this.ctx.createOscillator();
       const stallChop = this.ctx.createOscillator();
       const stallChopGain = this.ctx.createGain();
@@ -588,7 +583,6 @@ document.addEventListener("DOMContentLoaded", () => {
       stallOsc.stop(now + 0.8);
       stallChop.stop(now + 0.8);
 
-      // 4B. Pressurized radiator steam hiss matching hood smoke (0.24s -> 1.65s)
       const steamNoise = this.ctx.createBufferSource();
       steamNoise.buffer = this.whiteNoiseBuffer;
 
@@ -639,7 +633,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let width = 0;
   let height = 0;
 
-  // Keep parent container and canvas tightly synced so no empty frame appears below on mobile
   function resizeCanvas() {
     const parent = canvas.parentElement;
     if (!parent) return;
@@ -803,7 +796,6 @@ document.addEventListener("DOMContentLoaded", () => {
     keys.right = false;
   });
 
-  // Responsive Touch & Pointer Steering (hold left/right half OR slide thumb left/right)
   function applySteerFromClientX(clientX) {
     const rect = canvas.getBoundingClientRect();
     const relX = (clientX - rect.left) / Math.max(1, rect.width);
@@ -858,7 +850,6 @@ document.addEventListener("DOMContentLoaded", () => {
     keys.right = false;
   });
 
-  // Slightly wider road proportion on mobile so dodging around center barriers has generous room
   function getRoadHalfWidthAtY(y, horizonY) {
     const isNarrow = width < 580;
     const topHalfW = width * (isNarrow ? 0.068 : 0.055);
@@ -873,7 +864,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return width * 0.5 + laneOffset * (roadHalfW * laneSpread);
   }
 
-  // Proportionally scale car & hitbox down on narrow mobile screens
   function getMobileCarScale(horizonY) {
     const roadY = height * 0.85;
     const roadHalfW = getRoadHalfWidthAtY(roadY, horizonY);
@@ -967,7 +957,7 @@ document.addEventListener("DOMContentLoaded", () => {
     popupBadge.textContent = "Sunset Finish Line · All Chapters Unlocked";
     popupTitle.textContent = "Now You Know Azad!";
     popupDesc.textContent =
-      "Thanks for driving the Sunset Boost Highway—from competitive swimming and 3rd-category chess to studying at MTK and Electrical & Electronics Engineering at ADA University, plus cooking. You can click numbers 1–4 above anytime to revisit any chapter, or check out my university projects next.";
+      "Thanks for traveling this path with me. You can click numbers 1–4 above anytime to revisit any chapter, or check out my university projects next.";
     popupTag.textContent = "Click 1–4 above to review any chapter";
     actionBtn.textContent = "Drive Again ↻";
     actionBtn.classList.remove("hidden");
@@ -1548,7 +1538,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.fillRect(-62, 12, 124, 22);
     }
 
-    // Rear Tires
     ctx.fillStyle = "#080914";
     ctx.beginPath();
     ctx.roundRect(-55, 5, 18, 25, 4);
@@ -1566,14 +1555,12 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.stroke();
     }
 
-    // Side Mirrors
     ctx.fillStyle = "#3a1b63";
     ctx.beginPath();
     ctx.roundRect(-54, -26, 10, 6, 3);
     ctx.roundRect(44, -26, 10, 6, 3);
     ctx.fill();
 
-    // Fastback Roof
     const roofGrad = ctx.createLinearGradient(0, -45, 0, -13);
     roofGrad.addColorStop(0, "#4b2082");
     roofGrad.addColorStop(1, "#261447");
@@ -1586,7 +1573,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.closePath();
     ctx.fill();
 
-    // Tinted Rear Glass
     const glassGrad = ctx.createLinearGradient(0, -41, 0, -15);
     glassGrad.addColorStop(0, "#12173d");
     glassGrad.addColorStop(0.55, "#2b1954");
@@ -1618,7 +1604,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.stroke();
     }
 
-    // JDM Rear Spoiler
     ctx.fillStyle = "#161233";
     ctx.fillRect(-46, -18, 5, 8);
     ctx.fillRect(41, -18, 5, 8);
@@ -1631,7 +1616,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.roundRect(-48, -20, 96, 4.5, 2);
     ctx.fill();
 
-    // Rear Quarter Panels & Trunk
     const bodyGrad = ctx.createLinearGradient(-56, -13, 56, 16);
     bodyGrad.addColorStop(0, "#3b1869");
     bodyGrad.addColorStop(0.25, "#78249c");
@@ -1657,13 +1641,11 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.lineTo(53, 1);
     ctx.stroke();
 
-    // Smoked Taillight Panel
     ctx.fillStyle = "#120d26";
     ctx.beginPath();
     ctx.roundRect(-49, -7, 98, 12, 3);
     ctx.fill();
 
-    // Taillights
     const hazardBlink = Math.sin(skyTime * 9) > 0;
     ctx.save();
     ctx.shadowColor = drivePhase === "broken" ? "#ffaa3b" : "#ff2a5f";
@@ -1688,7 +1670,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     ctx.restore();
 
-    // License Plate
     ctx.fillStyle = "#0b091c";
     ctx.fillRect(-15, -6, 30, 10);
     ctx.fillStyle = "#f8f7fc";
@@ -1698,7 +1679,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.textAlign = "center";
     ctx.fillText("AZAD-01", 0, 1.5);
 
-    // Bumper & Diffuser
     ctx.fillStyle = "#110f29";
     ctx.beginPath();
     ctx.roundRect(-53, 12, 106, 11, 3);
@@ -1713,7 +1693,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.stroke();
     }
 
-    // Dual Exhaust Pipes
     ctx.fillStyle = "#9aa0b8";
     ctx.beginPath();
     ctx.arc(-32, 21, 4.5, 0, Math.PI * 2);
