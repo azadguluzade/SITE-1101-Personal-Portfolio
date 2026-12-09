@@ -3,28 +3,24 @@
 document.addEventListener("DOMContentLoaded", () => {
   const chapters = [
     {
-      badge: "Boost Ramp 1 of 4 · Swimming",
       title: "Professional Swimming & Olympiads",
       description:
         "Since my childhood I've been competing professionally in several swimming olympiads, and I have also won some of them. This experience taught me to be disciplined and ready for my future challenges.",
       tag: "Checkpoint 1 Saved · Press Enter or button below"
     },
     {
-      badge: "Boost Ramp 2 of 4 · Chess",
       title: "3rd Category Rank in Chess",
       description:
         "Chess is another sport that I engaged in since my early age and got the Third Category. Even though my success isn't as impressive as in swimming, still it improved me a lot.",
       tag: "Checkpoint 2 Saved · Press Enter or button below"
     },
     {
-      badge: "Boost Ramp 3 of 4 · Education",
       title: "MTK School & ADA University",
       description:
         "I graduated from the Modern Educational Complex in honour of Heydar Aliyev and am currently in my first year studying Electrical and Electronics Engineering at ADA University. Here I develop my engineering foundation, so I can be one of the best experts in this field.",
       tag: "Checkpoint 3 Saved · Press Enter or button below"
     },
     {
-      badge: "Boost Ramp 4 of 4 · Cooking",
       title: "Cooking Outside of Classes",
       description:
         "Alongside my studies and sports I spend a lot of time cooking. Preparing meals for my family is the thing that I enjoy the most. Also I usually experiment with different cuisines, trying to find the one that suits me the most.",
@@ -619,8 +615,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const ctx = canvas.getContext("2d");
 
   const storyPanel = document.querySelector(".story-panel");
-  const rampStatusBadge = document.getElementById("ramp-status-badge");
-  const popupBadge = document.getElementById("popup-badge");
   const popupTitle = document.getElementById("popup-title");
   const popupDesc = document.getElementById("popup-description");
   const popupTag = document.getElementById("popup-tag");
@@ -897,8 +891,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function setPanelReadyState() {
     storyPanel.classList.remove("airborne-highlight", "breakdown-highlight", "finale-highlight");
     finaleProjectsLink.classList.add("hidden");
-    rampStatusBadge.textContent = "Ready to Drive";
-    popupBadge.textContent = "Mission Brief · 4 Boost Ramps";
     popupTitle.textContent = "Reach the First Boost Ramp";
     popupDesc.textContent =
       "My background chapters unlock as you launch off each Boost Ramp. Each ramp also saves a checkpoint, so if you hit a barrier later on, you can restart right from your last checkpoint.";
@@ -912,9 +904,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function setPanelCruisingState(rampIdx) {
     storyPanel.classList.remove("airborne-highlight", "breakdown-highlight", "finale-highlight");
     finaleProjectsLink.classList.add("hidden");
-    const checkpointLabel = lastCheckpointRamp > 0 ? `Checkpoint ${lastCheckpointRamp} Active · ` : "";
-    rampStatusBadge.textContent = `Heading to Boost ${rampIdx + 1}`;
-    popupBadge.textContent = `${checkpointLabel}Target: Boost Ramp ${rampIdx + 1} of 4`;
     popupTitle.textContent = `Reach Boost Ramp ${rampIdx + 1} to Unlock`;
     popupDesc.textContent =
       `Steer left or right to dodge the road barriers ahead. Once your car launches off Boost Ramp ${rampIdx + 1}, the next chapter about me will unlock here and save your checkpoint.`;
@@ -935,10 +924,6 @@ document.addEventListener("DOMContentLoaded", () => {
     storyPanel.classList.add("airborne-highlight");
     finaleProjectsLink.classList.add("hidden");
 
-    rampStatusBadge.textContent = isFinalRamp
-      ? "Airborne · Final Boost 4!"
-      : `Airborne · Checkpoint ${chapterIdx + 1} Saved`;
-    popupBadge.textContent = data.badge;
     popupTitle.textContent = data.title;
     popupDesc.textContent = data.description;
     popupTag.textContent = data.tag;
@@ -953,8 +938,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function showFinaleStoryPanel() {
     storyPanel.classList.remove("airborne-highlight", "breakdown-highlight");
     storyPanel.classList.add("finale-highlight");
-    rampStatusBadge.textContent = "Route Complete · 4 / 4";
-    popupBadge.textContent = "Sunset Finish Line · All Chapters Unlocked";
     popupTitle.textContent = "Now You Know Azad!";
     popupDesc.textContent =
       "Thanks for traveling this path with me. You can click numbers 1–4 above anytime to revisit any chapter, or check out my university projects next.";
@@ -994,8 +977,6 @@ document.addEventListener("DOMContentLoaded", () => {
     finaleProjectsLink.classList.add("hidden");
 
     if (lastCheckpointRamp > 0) {
-      rampStatusBadge.textContent = `Breakdown · Checkpoint ${lastCheckpointRamp} Saved`;
-      popupBadge.textContent = "Collision · Hazard Lights Active";
       popupTitle.textContent = "Your Car Hit a Road Barrier!";
       popupDesc.textContent =
         `Your progress is safe at Checkpoint ${lastCheckpointRamp}. Tap Restart below to resume from your last checkpoint and head straight for Boost Ramp ${lastCheckpointRamp + 1}.`;
@@ -1003,8 +984,6 @@ document.addEventListener("DOMContentLoaded", () => {
       actionBtn.textContent = `Restart from Checkpoint ${lastCheckpointRamp} ↻`;
       driveStatus.textContent = `Car damaged! Tap Restart to resume from Checkpoint ${lastCheckpointRamp}.`;
     } else {
-      rampStatusBadge.textContent = "Car Broken Down";
-      popupBadge.textContent = "Collision · Hazard Lights Active";
       popupTitle.textContent = "Your Car Hit a Road Barrier!";
       popupDesc.textContent =
         "Watch out for the striped road barriers. Steer left or right to pass around them, then launch off Boost Ramp 1 to unlock the first chapter and save your checkpoint.";
@@ -1060,7 +1039,6 @@ document.addEventListener("DOMContentLoaded", () => {
     obstacles = [];
 
     if (activeChapterIndex === chapters.length - 1) {
-      rampStatusBadge.textContent = "Approaching Finish Line";
       driveStatus.textContent = "Approaching the Sunset Finish Line...";
       actionBtn.classList.add("hidden");
     } else {
@@ -1077,7 +1055,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const idx = Number(tab.dataset.stop);
       if (!unlockedChapters[idx]) return;
       const data = chapters[idx];
-      popupBadge.textContent = data.badge;
       popupTitle.textContent = data.title;
       popupDesc.textContent = data.description;
       popupTag.textContent = data.tag;
