@@ -3,175 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azad Guluzade | About</title>
-
+  <title>About · Azad Guluzade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Shared Navigation Header -->
   <header class="site-header">
-    <div class="horizon-strip" aria-hidden="true"></div>
-    <nav class="navbar container" aria-label="Main Navigation">
-      <a href="index.html" class="brand-logo">
-        <span class="brand-dot" aria-hidden="true"></span>
+    <div class="nav-container">
+      <a href="index.html" class="brand-link">
+        <span class="brand-dot"></span>
         <span>Azad Guluzade</span>
       </a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-      >
-        &#9776;
-      </button>
-
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" class="active">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li>
-          <a
-            href="https://github.com/azadguluzade/SITE-1101-Personal-Portfolio"
-            class="github-nav-link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View source code on GitHub"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-            </svg>
-            <span>GitHub Repo</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+        <a
+          href="https://github.com/azadguluzade/SITE-1101-Personal-Portfolio"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="repo-pill"
+          aria-label="GitHub Repository"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub Repo</span>
+        </a>
+      </nav>
+    </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="container">
-    <section class="page-header">
-      <h1>About <span class="text-gradient">Me</span></h1>
-      <p>
-        Press <strong>Start Drive</strong> on the right, dodge the road barriers with
-        <strong>&larr; / &rarr;</strong>, and jump all four <strong>Boost Ramps</strong>
-        to reach the finish line and unlock my full story.
-      </p>
-    </section>
-
-    <!-- Split Interactive Layout: Game on Left, Story Panel on Right (+10% Bonus) -->
-    <section class="card roadtrip-card" aria-labelledby="route-heading">
-      <div class="roadtrip-top">
-        <div>
-          <h2 id="route-heading">Sunset Boost Highway</h2>
-          <p class="roadtrip-hint" id="drive-status">
-            Parked at the starting line — Press "Start Drive" on the right to begin.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          class="trip-nav-btn"
-          id="sound-toggle-btn"
-          aria-pressed="true"
-        >
-          Sound: ON
-        </button>
-      </div>
-
-      <div class="roadtrip-split">
-        <!-- Left Column: Unobstructed Driving Canvas -->
-        <div class="game-viewport">
-          <canvas
-            id="roadtrip-canvas"
-            aria-label="Interactive sunset road trip driving game with sound effects, obstacles, and boost jumps"
-          ></canvas>
-        </div>
-
-        <!-- Right Column: Persistent Story & Control Panel -->
-        <aside class="story-panel" aria-live="polite">
-          <div class="story-panel-header">
-            <span class="popup-alert" id="ramp-status-badge">Ready to Drive</span>
-            <div class="stop-tabs" role="group" aria-label="Unlocked Story Chapters">
-              <button type="button" class="stop-tab locked" data-stop="0" title="Locked — Reach Boost Ramp 1">1</button>
-              <button type="button" class="stop-tab locked" data-stop="1" title="Locked — Reach Boost Ramp 2">2</button>
-              <button type="button" class="stop-tab locked" data-stop="2" title="Locked — Reach Boost Ramp 3">3</button>
-              <button type="button" class="stop-tab locked" data-stop="3" title="Locked — Reach Boost Ramp 4">4</button>
-            </div>
+  <main class="page-wrapper">
+    <section class="roadtrip-section" aria-label="Interactive Sunset Highway Game">
+      <div class="roadtrip-layout">
+        <div class="game-column">
+          <div class="canvas-wrapper">
+            <button id="sound-toggle-btn" type="button" aria-pressed="true">Sound: ON</button>
+            <canvas id="roadtrip-canvas"></canvas>
           </div>
+          <div id="drive-status">
+            Parked at the starting line — Press "Start Drive" or Enter to begin.
+          </div>
+        </div>
 
-          <div class="story-panel-body">
-            <span class="dashboard-meta" id="popup-badge">Mission Brief &middot; 4 Boost Ramps</span>
-            <h3 id="popup-title">Reach the First Boost Ramp</h3>
+        <aside class="story-panel">
+          <div>
+            <div class="story-top-bar">
+              <span id="ramp-status-badge">Ready to Drive</span>
+              <div class="stop-tabs" aria-label="Story Chapters">
+                <button type="button" class="stop-tab locked" data-stop="0">1</button>
+                <button type="button" class="stop-tab locked" data-stop="1">2</button>
+                <button type="button" class="stop-tab locked" data-stop="2">3</button>
+                <button type="button" class="stop-tab locked" data-stop="3">4</button>
+              </div>
+            </div>
+
+            <span id="popup-badge">Mission Brief · 4 Boost Ramps</span>
+            <h2 id="popup-title">Reach the First Boost Ramp</h2>
             <p id="popup-description">
-              My background chapters unlock as you launch off each Boost Ramp. Each ramp
-              also saves a checkpoint, so if you hit a barrier later on, you can restart
-              right from your last checkpoint.
+              My background chapters unlock as you launch off each Boost Ramp. Each ramp also saves a
+              checkpoint, so if you hit a barrier later on, you can restart right from your last
+              checkpoint.
             </p>
           </div>
 
-          <div class="story-panel-footer">
-            <span class="dashboard-tag" id="popup-tag">Controls: &larr; / &rarr; or A / D keys</span>
-            <div class="panel-actions-stack" id="panel-actions-stack">
-              <button type="button" class="btn-sunset btn-sm" id="resume-drive-btn">
-                Start Drive &rarr;
-              </button>
-              <a href="projects.html" class="btn-outline btn-sm hidden" id="finale-projects-link">
-                Explore My Projects &rarr;
-              </a>
-            </div>
+          <div class="story-actions">
+            <div id="popup-tag">Steer: ← / →, A / D or Tap Left / Right</div>
+            <button id="resume-drive-btn" type="button" class="btn-primary">Start Drive →</button>
+            <a id="finale-projects-link" href="projects.html" class="btn-primary hidden">
+              Explore My Projects →
+            </a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Clean Structured Summary -->
-    <section class="about-summary-grid" aria-label="Background Summary">
-      <article class="card">
+    <section class="about-grid" aria-label="Education and Achievements">
+      <article class="info-card">
         <h2>Education</h2>
-          <ul>
-            <li>Heydar Aliyev Modern Educational Complex (MTK) — Secondary Education</li>
-            <li>ADA University — B.S. in Electrical and Electronics Engineering (First Year)</li>
-          </ul>
+        <ul>
+          <li>
+            <strong>ADA University</strong> — First-year undergraduate student in Electrical &amp;
+            Electronics Engineering.
+          </li>
+          <li>
+            <strong>Modern Educational Complex in honour of Heydar Aliyev (MTK)</strong> — High
+            school graduate.
+          </li>
+        </ul>
       </article>
 
-      <article class="card">
-        <h2>Achievements &amp; Activities</h2>
-        <ul class="clean-list">
-          <li>Former professional swimmer and winner of swimming olympiads</li>
-          <li>3rd category rank in competitive chess</li>
-          <li>Cooking and experimenting with dishes outside of classes</li>
+      <article class="info-card">
+        <h2>Activities &amp; Achievements</h2>
+        <ul>
+          <li>
+            <strong>Swimming:</strong> Professional swimmer and winner in several swimming
+            olympiads.
+          </li>
+          <li>
+            <strong>Chess:</strong> Achieved the official Third Category rank in competitive chess.
+          </li>
+          <li>
+            <strong>Volunteering &amp; Cooking:</strong> Taught basic algorithms during Hour of
+            Code and enjoy cooking dishes from different cuisines.
+          </li>
         </ul>
       </article>
     </section>
   </main>
 
-  <!-- Shared Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="current-year"></span> Azad Guluzade &middot; SITE 1101 Portfolio</p>
+    <div class="footer-container">
+      <span>© 2026 Azad Guluzade · SITE 1101 Portfolio</span>
       <a
         href="https://github.com/azadguluzade/SITE-1101-Personal-Portfolio"
-        class="footer-repo-link"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="GitHub Repository"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
         </svg>
         <span>Repository Source</span>
       </a>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
   <script src="js/about.js"></script>
 </body>
 </html>
