@@ -701,3 +701,87 @@ main {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================================
+   Responsive Design (Tablets & Mobile Phones)
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+canvas {
+  max-width: 100%;
+}
+
+/* Prevent accidental double-tap zoom when steering the car on touchscreens */
+#roadtrip-canvas {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 860px) {
+  .roadtrip-layout,
+  .about-grid,
+  .hero-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #roadtrip-canvas {
+    height: 280px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-container,
+  header nav,
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .projects-wrapper,
+  main {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .projects-intro,
+  .story-panel,
+  .info-card {
+    padding: 1.35rem 1.15rem !important;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem;
+  }
+
+  #roadtrip-canvas {
+    height: 230px;
+  }
+
+  .footer-container,
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+}
