@@ -1,4 +1,4 @@
-// Rear-view Sunset Boost Highway (Realistic Crash & Breakdown Audio, Turbo Engine, MTK & ADA Education)
+// Rear-view Sunset Boost Highway (Mobile-Optimized Scaling & Touch Controls, Realistic Audio, MTK & ADA Education)
 
 document.addEventListener("DOMContentLoaded", () => {
   const chapters = [
@@ -106,7 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
           lastOut = (lastOut + 0.04 * white) / 1.04;
           out[i] = lastOut * 3.2;
         } else if (mode === "debris") {
-          // Sparse sharp impulses that sound like plastic/glass fragments scattering on asphalt
           out[i] = Math.random() < 0.028 ? white * (0.4 + Math.random() * 0.6) : 0;
         } else {
           out[i] = white;
@@ -122,7 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const now = this.ctx.currentTime;
 
-      // Starter motor crank (0.00s -> 0.16s)
       const starterOsc = this.ctx.createOscillator();
       const starterFilter = this.ctx.createBiquadFilter();
       const starterGain = this.ctx.createGain();
@@ -144,7 +142,6 @@ document.addEventListener("DOMContentLoaded", () => {
       starterOsc.start(now);
       starterOsc.stop(now + 0.18);
 
-      // Ignition bark & throttle blip (0.14s -> 0.68s)
       const barkA = this.ctx.createOscillator();
       const barkB = this.ctx.createOscillator();
       const shaper = this.ctx.createWaveShaper();
@@ -444,8 +441,6 @@ document.addEventListener("DOMContentLoaded", () => {
       jetNoise.stop(now + 1.68);
     }
 
-    // Multi-layered physical crash & breakdown sequence:
-    // 1) Tire screech -> 2) Heavy chassis thud -> 3) Sheet-metal crunch & debris scatter -> 4) Engine stall cough + radiator steam hiss
     playCrash() {
       this.stopEngineHum();
       if (this.muted) return;
@@ -454,7 +449,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const now = this.ctx.currentTime;
 
-      // 1. Brief tire lock-up screech at barrier impact (0.00s -> 0.14s)
+      // 1. Tire lock-up screech at barrier impact (0.00s -> 0.14s)
       const screechNoise = this.ctx.createBufferSource();
       screechNoise.buffer = this.whiteNoiseBuffer;
 
@@ -530,7 +525,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const mOsc = this.ctx.createOscillator();
         mOsc.type = idx % 2 === 0 ? "sawtooth" : "square";
         mOsc.frequency.setValueAtTime(f, now + 0.02);
-        // Pitch drops as sheet metal bends & absorbs kinetic energy
         mOsc.frequency.exponentialRampToValueAtTime(f * 0.64, now + 0.44);
         mOsc.connect(metalShaper);
         mOsc.start(now + 0.02);
@@ -645,10 +639,25 @@ document.addEventListener("DOMContentLoaded", () => {
   let width = 0;
   let height = 0;
 
+  // Keep parent container and canvas tightly synced so no empty frame appears below on mobile
   function resizeCanvas() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    width = rect.width;
-    height = rect.height;
+    const parent = canvas.parentElement;
+    if (!parent) return;
+
+    if (window.innerWidth <= 560) {
+      parent.style.height = "235px";
+      parent.style.minHeight = "235px";
+    } else if (window.innerWidth <= 860) {
+      parent.style.height = "285px";
+      parent.style.minHeight = "285px";
+    } else {
+      parent.style.height = "";
+      parent.style.minHeight = "";
+    }
+
+    const rect = parent.getBoundingClientRect();
+    width = Math.max(240, rect.width);
+    height = Math.max(180, rect.height);
     canvas.width = width;
     canvas.height = height;
   }
@@ -794,16 +803,54 @@ document.addEventListener("DOMContentLoaded", () => {
     keys.right = false;
   });
 
-  canvas.addEventListener("pointerdown", (e) => {
+  // Responsive Touch & Pointer Steering (hold left/right half OR slide thumb left/right)
+  function applySteerFromClientX(clientX) {
     const rect = canvas.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    if (clickX < rect.width * 0.5) {
+    const relX = (clientX - rect.left) / Math.max(1, rect.width);
+    if (relX < 0.5) {
       keys.left = true;
       keys.right = false;
     } else {
       keys.right = true;
       keys.left = false;
     }
+  }
+
+  canvas.addEventListener(
+    "touchstart",
+    (e) => {
+      e.preventDefault();
+      if (e.touches && e.touches.length > 0) {
+        applySteerFromClientX(e.touches[0].clientX);
+      }
+    },
+    { passive: false }
+  );
+
+  canvas.addEventListener(
+    "touchmove",
+    (e) => {
+      e.preventDefault();
+      if (e.touches && e.touches.length > 0) {
+        applySteerFromClientX(e.touches[0].clientX);
+      }
+    },
+    { passive: false }
+  );
+
+  canvas.addEventListener("touchend", () => {
+    keys.left = false;
+    keys.right = false;
+  });
+
+  canvas.addEventListener("touchcancel", () => {
+    keys.left = false;
+    keys.right = false;
+  });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") return;
+    applySteerFromClientX(e.clientX);
   });
 
   window.addEventListener("pointerup", () => {
@@ -811,16 +858,26 @@ document.addEventListener("DOMContentLoaded", () => {
     keys.right = false;
   });
 
+  // Slightly wider road proportion on mobile so dodging around center barriers has generous room
   function getRoadHalfWidthAtY(y, horizonY) {
-    const topHalfW = width * 0.055;
-    const botHalfW = width * 0.39;
+    const isNarrow = width < 580;
+    const topHalfW = width * (isNarrow ? 0.068 : 0.055);
+    const botHalfW = width * (isNarrow ? 0.45 : 0.39);
     const ratio = Math.max(0, Math.min(1, (y - horizonY) / (height - horizonY)));
     return topHalfW + ratio * (botHalfW - topHalfW);
   }
 
   function getLaneCenterX(laneOffset, y, horizonY) {
     const roadHalfW = getRoadHalfWidthAtY(y, horizonY);
-    return width * 0.5 + laneOffset * (roadHalfW * 0.72);
+    const laneSpread = width < 580 ? 0.78 : 0.72;
+    return width * 0.5 + laneOffset * (roadHalfW * laneSpread);
+  }
+
+  // Proportionally scale car & hitbox down on narrow mobile screens
+  function getMobileCarScale(horizonY) {
+    const roadY = height * 0.85;
+    const roadHalfW = getRoadHalfWidthAtY(roadY, horizonY);
+    return Math.min(1, Math.max(0.56, roadHalfW / 185));
   }
 
   function spawnObstaclesForStretch() {
@@ -855,7 +912,7 @@ document.addEventListener("DOMContentLoaded", () => {
     popupTitle.textContent = "Reach the First Boost Ramp";
     popupDesc.textContent =
       "My background chapters unlock as you launch off each Boost Ramp. Each ramp also saves a checkpoint, so if you hit a barrier later on, you can restart right from your last checkpoint.";
-    popupTag.textContent = "Steer: ← / → or A / D · Press Enter to start";
+    popupTag.textContent = "Steer: ← / →, A / D or Tap Left / Right";
     actionBtn.textContent = "Start Drive →";
     actionBtn.classList.remove("hidden");
     driveStatus.textContent = 'Parked at the starting line — Press "Start Drive" or Enter to begin.';
@@ -873,7 +930,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `Steer left or right to dodge the road barriers ahead. Once your car launches off Boost Ramp ${rampIdx + 1}, the next chapter about me will unlock here and save your checkpoint.`;
     popupTag.textContent = "Dodge barriers · Aim for the Boost Ramp";
     actionBtn.classList.add("hidden");
-    driveStatus.textContent = `Cruising toward Boost Ramp ${rampIdx + 1}... (Steer with ← / → or A / D)`;
+    driveStatus.textContent = `Cruising toward Boost Ramp ${rampIdx + 1}... (Steer Left / Right)`;
     refreshTabsUI(-1);
   }
 
@@ -895,11 +952,11 @@ document.addEventListener("DOMContentLoaded", () => {
     popupTitle.textContent = data.title;
     popupDesc.textContent = data.description;
     popupTag.textContent = data.tag;
-    actionBtn.textContent = isFinalRamp ? "Land at Finish Line (Enter) →" : "Land & Keep Driving (Enter) →";
+    actionBtn.textContent = isFinalRamp ? "Land at Finish Line →" : "Land & Keep Driving →";
     actionBtn.classList.remove("hidden");
     driveStatus.textContent = isFinalRamp
-      ? "Final Boost cleared! Press Enter or click below to cross the Sunset Finish Line."
-      : `Mid-Air Boost ${chapterIdx + 1}! Press Enter or click below to land and keep driving.`;
+      ? "Final Boost cleared! Tap the button to cross the Sunset Finish Line."
+      : `Mid-Air Boost ${chapterIdx + 1}! Tap the button to land and keep driving.`;
     refreshTabsUI(chapterIdx);
   }
 
@@ -912,7 +969,7 @@ document.addEventListener("DOMContentLoaded", () => {
     popupDesc.textContent =
       "Thanks for driving the Sunset Boost Highway—from competitive swimming and 3rd-category chess to studying at MTK and Electrical & Electronics Engineering at ADA University, plus cooking. You can click numbers 1–4 above anytime to revisit any chapter, or check out my university projects next.";
     popupTag.textContent = "Click 1–4 above to review any chapter";
-    actionBtn.textContent = "Drive Again (Enter) ↻";
+    actionBtn.textContent = "Drive Again ↻";
     actionBtn.classList.remove("hidden");
     finaleProjectsLink.classList.remove("hidden");
     driveStatus.textContent = "Blue flames ignited — speeding off into the sunset!";
@@ -951,19 +1008,19 @@ document.addEventListener("DOMContentLoaded", () => {
       popupBadge.textContent = "Collision · Hazard Lights Active";
       popupTitle.textContent = "Your Car Hit a Road Barrier!";
       popupDesc.textContent =
-        `Your progress is safe at Checkpoint ${lastCheckpointRamp}. Press Enter or Restart below to resume from your last checkpoint and head straight for Boost Ramp ${lastCheckpointRamp + 1}.`;
+        `Your progress is safe at Checkpoint ${lastCheckpointRamp}. Tap Restart below to resume from your last checkpoint and head straight for Boost Ramp ${lastCheckpointRamp + 1}.`;
       popupTag.textContent = `Saved Progress: Chapters 1–${lastCheckpointRamp} Unlocked`;
-      actionBtn.textContent = `Restart from Checkpoint ${lastCheckpointRamp} (Enter) ↻`;
-      driveStatus.textContent = `Car damaged! Press Enter to resume from Checkpoint ${lastCheckpointRamp}.`;
+      actionBtn.textContent = `Restart from Checkpoint ${lastCheckpointRamp} ↻`;
+      driveStatus.textContent = `Car damaged! Tap Restart to resume from Checkpoint ${lastCheckpointRamp}.`;
     } else {
       rampStatusBadge.textContent = "Car Broken Down";
       popupBadge.textContent = "Collision · Hazard Lights Active";
       popupTitle.textContent = "Your Car Hit a Road Barrier!";
       popupDesc.textContent =
         "Watch out for the striped road barriers. Steer left or right to pass around them, then launch off Boost Ramp 1 to unlock the first chapter and save your checkpoint.";
-      popupTag.textContent = "Press Enter or Restart below to try again";
-      actionBtn.textContent = "Restart Drive (Enter) ↻";
-      driveStatus.textContent = "Car damaged! Press Enter or Restart Drive on the right to start over.";
+      popupTag.textContent = "Tap Restart below to try again";
+      actionBtn.textContent = "Restart Drive ↻";
+      driveStatus.textContent = "Car damaged! Tap Restart Drive to start over.";
     }
 
     actionBtn.classList.remove("hidden");
@@ -1231,7 +1288,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const y = horizonY + p * (height * 0.85 - horizonY);
     const roadHalfW = getRoadHalfWidthAtY(y, horizonY);
     const centerX = getLaneCenterX(obs.lane, y, horizonY);
-    const obsW = Math.max(14, roadHalfW * 0.42);
+    const widthRatio = width < 580 ? 0.33 : 0.40;
+    const obsW = Math.max(12, roadHalfW * widthRatio);
     const obsH = Math.max(6, p * 22);
     return { centerX, y, obsW, obsH, p };
   }
@@ -1363,19 +1421,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getCarPerspectiveState(horizonY) {
     const baseRoadY = height * 0.85;
+    const carBaseScale = getMobileCarScale(horizonY);
+
     if (drivePhase === "sunset_dash") {
       const accelT = sunsetProgress * sunsetProgress * (0.35 + 0.65 * sunsetProgress);
       const depth = Math.max(0, 1 - accelT);
       const p = depth * depth;
       const roadY = horizonY + p * (baseRoadY - horizonY);
-      const perspectiveScale = 0.04 + 0.96 * depth;
+      const perspectiveScale = (0.04 + 0.96 * depth) * carBaseScale;
       const alpha = depth < 0.14 ? Math.max(0, depth / 0.14) : 1.0;
       const centerX = getLaneCenterX(carOffsetX, roadY, horizonY);
       return { centerX, roadY, perspectiveScale, alpha };
     }
 
     const centerX = getLaneCenterX(carOffsetX, baseRoadY, horizonY);
-    return { centerX, roadY: baseRoadY, perspectiveScale: 1.0, alpha: 1.0 };
+    return { centerX, roadY: baseRoadY, perspectiveScale: carBaseScale, alpha: 1.0 };
   }
 
   function drawBlueExhaustFlames() {
@@ -1680,11 +1740,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (drivePhase === "broken") {
       if (Math.random() < 0.4) {
         particles.push({
-          x: carX + (Math.random() - 0.5) * 24,
-          y: roadY - 26,
-          vx: (Math.random() - 0.5) * 14,
-          vy: -28 - Math.random() * 16,
-          r: 4 + Math.random() * 4,
+          x: carX + (Math.random() - 0.5) * 24 * perspectiveScale,
+          y: roadY - 26 * perspectiveScale,
+          vx: (Math.random() - 0.5) * 14 * perspectiveScale,
+          vy: (-28 - Math.random() * 16) * perspectiveScale,
+          r: (4 + Math.random() * 4) * perspectiveScale,
           alpha: 0.55,
           mode: "smoke"
         });
@@ -1705,18 +1765,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     } else if (drivePhase !== "ready" && drivePhase !== "finale" && !carGoneIntoSunset) {
-      const carY = roadY - carJumpHeight + 21;
+      const carY = roadY - carJumpHeight + 21 * perspectiveScale;
       const isBoost = drivePhase === "launching" || drivePhase === "airborne";
       const spawnRate = isBoost ? 0.65 : 0.25;
 
       if (Math.random() < spawnRate) {
-        const side = Math.random() < 0.5 ? -32 : 32;
+        const side = (Math.random() < 0.5 ? -32 : 32) * perspectiveScale;
         particles.push({
           x: carX + side,
           y: carY,
-          vx: (Math.random() - 0.5) * 12,
-          vy: isBoost ? 34 + Math.random() * 18 : 16 + Math.random() * 10,
-          r: isBoost ? 3.5 + Math.random() * 2.5 : 2.5 + Math.random() * 2,
+          vx: (Math.random() - 0.5) * 12 * perspectiveScale,
+          vy: (isBoost ? 34 + Math.random() * 18 : 16 + Math.random() * 10) * perspectiveScale,
+          r: (isBoost ? 3.5 + Math.random() * 2.5 : 2.5 + Math.random() * 2) * perspectiveScale,
           alpha: isBoost ? 0.65 : 0.3,
           mode: isBoost ? "boost" : "exhaust"
         });
@@ -1766,8 +1826,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (isMoving) {
       if (drivePhase !== "sunset_dash") {
-        if (keys.left) carOffsetX = Math.max(-0.92, carOffsetX - dt * 1.65);
-        if (keys.right) carOffsetX = Math.min(0.92, carOffsetX + dt * 1.65);
+        const steerSpeed = width < 580 ? 1.95 : 1.65;
+        if (keys.left) carOffsetX = Math.max(-0.96, carOffsetX - dt * steerSpeed);
+        if (keys.right) carOffsetX = Math.min(0.96, carOffsetX + dt * steerSpeed);
       }
 
       const speedMult =
@@ -1798,7 +1859,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sfx.setEnginePitch(telemetry.freq, 0.22, telemetry.filter, 0.12);
 
       const carCenterX = getLaneCenterX(carOffsetX, roadY, horizonY);
-      const carHalfW = 54;
+      const carHalfW = 46 * getMobileCarScale(horizonY);
 
       obstacles.forEach((obs) => {
         if (!obs.active && segmentDistance >= obs.spawnAt) {
@@ -1811,7 +1872,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (obs.z >= 0.91 && obs.z <= 1.03) {
             const { centerX: obsCenterX, obsW } = getObstacleScreenBox(obs, horizonY);
             const obsHalfW = obsW * 0.5;
-            if (Math.abs(carCenterX - obsCenterX) < carHalfW + obsHalfW - 3) {
+            if (Math.abs(carCenterX - obsCenterX) < carHalfW + obsHalfW - 4) {
               triggerBreakdown();
             }
           }
@@ -1825,20 +1886,22 @@ document.addEventListener("DOMContentLoaded", () => {
       phaseTimer += dt;
       const t = Math.min(1, phaseTimer / 0.5);
       const easeOut = 1 - Math.pow(1 - t, 3);
-      carJumpHeight = easeOut * 88;
+      const maxJump = height * 0.24;
+      carJumpHeight = easeOut * maxJump;
       carPitchScale = 1 + easeOut * 0.08;
 
       if (t >= 1) {
         drivePhase = "airborne";
       }
     } else if (drivePhase === "airborne") {
-      carJumpHeight = 88;
+      carJumpHeight = height * 0.24;
       carPitchScale = 1.08;
     } else if (drivePhase === "landing") {
       phaseTimer += dt;
       const t = Math.min(1, phaseTimer / 0.4);
       const easeIn = t * t;
-      carJumpHeight = (1 - easeIn) * 88;
+      const maxJump = height * 0.24;
+      carJumpHeight = (1 - easeIn) * maxJump;
       carPitchScale = 1 + (1 - easeIn) * 0.08;
 
       if (t >= 1) {
