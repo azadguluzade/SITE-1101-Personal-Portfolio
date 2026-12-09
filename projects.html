@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects · Azad Guluzade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Clean, static styling aligned with the Sunset Highway theme */
+    :root {
+      --bg-deep: #0b0921;
+      --bg-card: #15122e;
+      --bg-card-hover: #1a1638;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-pink: #e62e8a;
+      --accent-gold: #ffaa3b;
+      --text-main: #f8f7fc;
+      --text-muted: #c8c3e0;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      background-color: var(--bg-deep);
+      background-image: radial-gradient(
+        circle at 50% -10%,
+        rgba(123, 31, 162, 0.28),
+        rgba(11, 9, 33, 0) 55%
+      );
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation Bar */
+    .site-header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 9, 33, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-gold));
+      box-shadow: 0 0 10px var(--accent-pink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a.active {
+      position: relative;
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-gold));
+    }
+
+    .repo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main) !important;
+      font-size: 0.88rem !important;
+    }
+
+    .repo-pill:hover {
+      border-color: var(--accent-gold);
+    }
+
+    /* Main Content */
+    .projects-wrapper {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4.5rem;
+      box-sizing: border-box;
+      flex: 1;
+    }
+
+    .projects-intro {
+      background: linear-gradient(145deg, #171336 0%, #110e29 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .intro-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .projects-intro h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--text-main);
+    }
+
+    .projects-intro p {
+      margin: 0;
+      max-width: 680px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(230, 46, 138, 0.45);
+      box-shadow: 0 16px 34px rgba(5, 4, 18, 0.55);
+    }
+
+    .project-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #2b1454 0%, #7d1e6a 55%, #e65c3c 100%);
+      overflow: hidden;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-badge {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      background: rgba(11, 9, 33, 0.78);
+      backdrop-filter: blur(6px);
+      color: #ffe066;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 102, 0.28);
+    }
+
+    .project-content {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-content h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.3rem;
+      color: var(--accent-gold);
+    }
+
+    .project-content p {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e4dff7;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.28rem 0.68rem;
+      border-radius: 8px;
+    }
+
+    .video-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #ffffff;
+      background: linear-gradient(90deg, #7b1fa2 0%, #e62e8a 55%, #ff9800 100%);
+      padding: 0.72rem 1.2rem;
+      border-radius: 12px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .video-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.4rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-container a {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .footer-container a:hover {
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-link">
+        <span class="brand-dot"></span>
+        <span>Azad Guluzade</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="repo-pill"
+        >
+          GitHub Repo
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="projects-wrapper">
+    <section class="projects-intro">
+      <span class="intro-kicker">SITE 1101 · Engineering &amp; Computing</span>
+      <h1>My Projects</h1>
+      <p>
+        A collection of hands-on hardware, teaching, and robotics projects completed during my
+        first year in Electrical and Electronics Engineering at ADA University.
+      </p>
+    </section>
+
+    <section class="projects-grid" aria-label="Project Showcase">
+      <!-- Project 1: Logic Gates -->
+      <article class="project-card">
+        <div class="project-thumb">
+          <span class="project-badge">Project 01 · Hardware</span>
+          <img
+            src="images/logic-gates.jpg"
+            alt="Transistor-based Logic Gates circuit board"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="project-content">
+          <h2>Logic Gates Construction</h2>
+          <p>
+            Built fundamental digital logic gates from scratch using discrete transistors,
+            resistors, and electronic components on a breadboard to demonstrate how binary switching
+            works at the hardware level.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Transistors</span>
+            <span class="project-tag">Digital Logic</span>
+            <span class="project-tag">Circuit Design</span>
+          </div>
+          <a
+            href="https://youtu.be/P3U-ShjQXOs?si=IB8CkpC2mYfr4B0W"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-btn"
+          >
+            <span>▶ Watch Project Video</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 2: Hour of Code -->
+      <article class="project-card">
+        <div class="project-thumb">
+          <span class="project-badge">Project 02 · Algorithms &amp; Outreach</span>
+          <img
+            src="images/hour-of-code.png"
+            alt="Hour of Code workshop with school students"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="project-content">
+          <h2>Hour of Code Workshop</h2>
+          <p>
+            Mastered core algorithmic thinking—including sequences, loops, and conditional logic—and
+            organized an interactive Hour of Code session to teach these programming fundamentals to
+            school students.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Algorithms</span>
+            <span class="project-tag">Teaching</span>
+            <span class="project-tag">Teamwork</span>
+          </div>
+          <a
+            href="https://youtu.be/RF95Dk0avrs?si=yD06bz6PdtmiUknp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-btn"
+          >
+            <span>▶ Watch Project Video</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 3: Robotics -->
+      <article class="project-card">
+        <div class="project-thumb">
+          <span class="project-badge">Project 03 · Robotics</span>
+          <img
+            src="images/robotics.jpg"
+            alt="Autonomous line-following robot on track"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="project-content">
+          <h2>Line-Following Robot</h2>
+          <p>
+            Programmed and calibrated an autonomous robot to detect and follow a drawn track using
+            optical sensors and real-time motor control logic to navigate turns smoothly.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Robotics</span>
+            <span class="project-tag">Sensors</span>
+            <span class="project-tag">Control Logic</span>
+          </div>
+          <a
+            href="https://youtu.be/jeVi4x_jpzk?si=xWz9q30gU8uqLPc3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-btn"
+          >
+            <span>▶ Watch Project Video</span>
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <span>© 2026 Azad Guluzade · SITE 1101 Portfolio</span>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+        Repository Source
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
