@@ -2,14 +2,14 @@
 
 Personal portfolio website created for the **SITE 1101: Principles of Information Systems** course at **ADA University**.
 
-- **Live Website:** https://<your-username>.github.io/<your-repo-name>/
+- **Live Website:** https://azadguluzade.github.io/SITE-1101-Personal-Portfolio/about.html
 - **GitHub Repository:** https://github.com/azadguluzade/SITE-1101-Personal-Portfolio
-- **AI Development Chat:** [`ai-chat.md`](./ai-chat.md)
+
 
 ---
 
 ## About the Website
-This multi-page portfolio presents my background, hobbies, and first-semester engineering projects as a first-year **Electrical and Electronics Engineering** student at ADA University.
+This multi-page portfolio presents my background, hobbies, and first-semester engineering projects as a first-year Electrical and Electronics Engineering student at ADA University.
 
 ### Pages
 - **Home (`index.html`):** Short introduction, photo, field of study, and navigation links.
